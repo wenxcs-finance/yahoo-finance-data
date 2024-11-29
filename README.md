@@ -4,6 +4,8 @@ language:
 - en
 size_categories:
 - 10M<n<100M
+tags:
+- finance
 ---
 # The Finance data from Yahoo!
 
