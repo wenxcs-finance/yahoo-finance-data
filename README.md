@@ -25,33 +25,93 @@ Each time the data is updated, I will release a new version under a tag. The ver
 </td></tr></table>
 
 ### Data Usage Instructions
-#### 1. stock_profile
-The data is sourced from Yahoo Finance 
-(`https://finance.yahoo.com/quote/{$symbol}/profile/`).
 
-Below is the table structure described in DuckDB:
+This document provides information on querying three datasets sourced from Yahoo Finance using [DuckDB](https://shell.duckdb.org/). All datasets are publicly accessible and formatted as Parquet files. 
 
-| Column Name           | Column Type | Null | Key | Default | Extra |
-|-----------------------|-------------|------|-----|---------|-------|
-| symbol                | VARCHAR     | YES  |     |         |       |
-| address               | VARCHAR     | YES  |     |         |       |
-| city                  | VARCHAR     | YES  |     |         |       |
-| country               | VARCHAR     | YES  |     |         |       |
-| phone                 | VARCHAR     | YES  |     |         |       |
-| zip                   | VARCHAR     | YES  |     |         |       |
-| industry              | VARCHAR     | YES  |     |         |       |
-| sector                | VARCHAR     | YES  |     |         |       |
-| long_business_summary | VARCHAR     | YES  |     |         |       |
-| full_time_employees   | INTEGER     | YES  |     |         |       |
-| report_date           | VARCHAR     | YES  |     |         |       |
+---
 
-You can query the data using SQL in [DuckDB](https://shell.duckdb.org/):
+#### Datasets Overview
 
-```SQL
-select * from 
-    'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_profile/stock_profile.parquet' 
-where symbol='TSLA';
-```
+1. **stock_profile**  
+   - **Source:** (`https://finance.yahoo.com/quote/{$symbol}/profile/`)  
+   - **Description:** Contains company details such as address, industry, and employee count.  
+   - **Columns:**
+     | Column Name           | Column Type | Description                |
+     |-----------------------|-------------|----------------------------|
+     | symbol                | VARCHAR     | Stock ticker symbol        |
+     | address               | VARCHAR     | Company address            |
+     | city                  | VARCHAR     | City                       |
+     | country               | VARCHAR     | Country                    |
+     | phone                 | VARCHAR     | Phone number               |
+     | zip                   | VARCHAR     | Zip code                   |
+     | industry              | VARCHAR     | Industry type              |
+     | sector                | VARCHAR     | Business sector            |
+     | long_business_summary | VARCHAR     | Business summary           |
+     | full_time_employees   | INTEGER     | Number of full-time staff  |
+     | report_date           | VARCHAR     | Data reporting date        |
+
+2. **stock_officers**  
+   - **Source:** (`https://finance.yahoo.com/quote/{$symbol}/profile/`)  
+   - **Description:** Lists company executives, including their pay and title.  
+   - **Columns:**
+     | Column Name  | Column Type | Description              |
+     |--------------|-------------|--------------------------|
+     | symbol       | VARCHAR     | Stock ticker symbol      |
+     | name         | VARCHAR     | Executive's name         |
+     | title        | VARCHAR     | Executive's job title    |
+     | age          | INTEGER     | Executive's age          |
+     | born         | INTEGER     | Year of birth            |
+     | pay          | INTEGER     | Wage (USD)       |
+     | exercised    | INTEGER     | Stock options exercised  |
+     | unexercised  | INTEGER     | Unexercised stock options|
+
+3. **stock_summary**  
+   - **Source:** (`https://finance.yahoo.com/quote/${symbol}/key-statistics/`)  
+   - **Description:** Provides financial metrics such as market cap, P/E ratios, and EPS.  
+   - **Columns:**
+     | Column Name           | Column Type     | Description                     |
+     |-----------------------|-----------------|---------------------------------|
+     | symbol                | VARCHAR         | Stock ticker symbol             |
+     | market_cap            | DECIMAL(38,2)   | Market capitalization (USD)     |
+     | enterprise_value      | DECIMAL(38,2)   | Enterprise value (USD)          |
+     | shares_outstanding    | DECIMAL(38,2)   | Number of outstanding shares    |
+     | beta                  | DECIMAL(38,2)   | Beta value                      |
+     | trailing_pe           | DECIMAL(38,2)   | Trailing price-to-earnings      |
+     | forward_pe            | DECIMAL(38,2)   | Forward price-to-earnings       |
+     | tailing_eps           | DECIMAL(38,2)   | Trailing EPS                    |
+     | forward_eps           | DECIMAL(38,2)   | Forward EPS                     |
+     | enterprise_to_ebitda  | DECIMAL(38,2)   | EV/EBITDA                       |
+     | enterprise_to_revenue | DECIMAL(38,2)   | EV/Revenue                      |
+     | peg_ratio             | DECIMAL(38,2)   | PEG ratio                       |
+     | currency              | VARCHAR         | Currency (e.g., USD)            |
+
+---
+
+#### Querying Datasets
+
+Use the following SQL queries in [DuckDB](https://shell.duckdb.org/) to retrieve data for a specific stock (e.g., `TSLA`):
+
+1. **stock_profile**
+   ```sql
+   SELECT * FROM 
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_profile/stock_profile.parquet' 
+   WHERE symbol='TSLA';
+   ```
+
+2. **stock_officers**
+   ```sql
+   SELECT * FROM 
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_officers/stock_officers.parquet' 
+   WHERE symbol='TSLA';
+   ```
+
+3. **stock_summary**
+   ```sql
+   SELECT * FROM 
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_summary/stock_summary.parquet' 
+   WHERE symbol='TSLA';
+   ```
+
 
 ### P.S.
 
