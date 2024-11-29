@@ -96,6 +96,16 @@ This section of documentation provides information on querying data sets using [
      | tailing_eps  | DECIMAL(38,2)   | Trailing EPS             |
      | update_time  | VARCHAR         | Last update time         |
 
+5. **stock_earning_calendar**
+   - **Source:** (`https://www.nasdaq.com/market-activity/earnings`)  
+   - **Description:** Contains information about companies' earnings reports, including their ticker symbols, reporting dates, names, and fiscal quarter end dates.
+   - **Columns:**
+     | Column Name           | Column Type | Description                      |
+     |-----------------------|-------------|----------------------------------|
+     | symbol                | VARCHAR     | Stock ticker symbol              |
+     | report_date           | VARCHAR     | Reporting date                   |
+     | name                  | VARCHAR     | Company Simple Name              |
+     | fiscal_quarter_ending | VARCHAR     | Fiscal quarter end date          |
 
 
 #### Querying Datasets
