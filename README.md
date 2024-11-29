@@ -45,7 +45,7 @@ Below is the table structure described in DuckDB:
 | full_time_employees   | INTEGER     | YES  |     |         |       |
 | report_date           | VARCHAR     | YES  |     |         |       |
 
-You can access the data using [DuckDB](https://shell.duckdb.org/):
+You can query the data using SQL in [DuckDB](https://shell.duckdb.org/):
 
 ```SQL
 select * from 
