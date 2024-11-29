@@ -20,7 +20,7 @@ tags:
 
 I will update the data regularly. Feel free to follow this project and use the data for free.
 
-Each time the data is updated, I will release a new version under a tag. The version format is `dt=yyyy-mm-dd`, where `yyyy-mm-dd` indicates the date of the latest data.
+Each time the data is updated, I will release a new version under GIT TAGS. The version format is `dt=yyyy-mm-dd`, where `yyyy-mm-dd` indicates the date of the latest data.
 
 </td></tr></table>
 
