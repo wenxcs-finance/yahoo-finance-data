@@ -1,5 +1,6 @@
 ---
-license: cc0-1.0
+license: odc-by
+viewer: false
 language:
 - en
 size_categories:
