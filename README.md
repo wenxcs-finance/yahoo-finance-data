@@ -8,7 +8,7 @@ size_categories:
 tags:
 - finance
 ---
-# The Finance data from Yahoo!
+# The Financial data from Yahoo!
 
 <table border=1 cellpadding=10><tr><td>
 
@@ -16,7 +16,7 @@ tags:
 
 ---
 
-**All market data is sourced from Yahoo!Ⓡ Finance, Nasdaq!Ⓡ, and the U.S. Department of the Treasury via publicly available APIs, and is intended for research and educational purposes.**
+**All financial data is sourced from Yahoo!Ⓡ Finance, Nasdaq!Ⓡ, and the U.S. Department of the Treasury via publicly available APIs, and is intended for research and educational purposes.**
 
 I will update the data regularly. Feel free to follow this project and use the data for free.
 
