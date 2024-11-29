@@ -12,7 +12,7 @@ tags:
 
 <table border=1 cellpadding=10><tr><td>
 
-#### \*\*\* Key Points to Note \*\*\*
+### \*\*\* Key Points to Note \*\*\*
 
 ---
 
@@ -85,7 +85,6 @@ This document provides information on querying three datasets sourced from Yahoo
      | peg_ratio             | DECIMAL(38,2)   | PEG ratio                       |
      | currency              | VARCHAR         | Currency (e.g., USD)            |
 
----
 
 #### Querying Datasets
 
