@@ -140,6 +140,13 @@ Use the following SQL queries in [DuckDB](https://shell.duckdb.org/) to retrieve
    WHERE symbol='TSLA';
    ```
 
+5. **stock_earning_calendar**
+   ```sql
+   SELECT * FROM 
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_earning_calendar/stock_earning_calendar.parquet' 
+   WHERE symbol='TSLA';
+   ```
+
 
 ### P.S.
 
