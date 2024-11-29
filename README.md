@@ -56,4 +56,4 @@ where symbol='TSLA';
 
 Please drop me a note with any feedback you have.
 
-**[Bowen Zheng](mailto:bwzheng2010@gmail.com)**
+**Bowen Zheng**
