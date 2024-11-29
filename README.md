@@ -26,7 +26,7 @@ Each time the data is updated, I will release a new version under a tag. The ver
 
 ### Data Usage Instructions
 
-This document provides information on querying three datasets sourced from Yahoo Finance using [DuckDB](https://shell.duckdb.org/). All datasets are publicly accessible and formatted as Parquet files. 
+This section of documentation provides information on querying data sets using [DuckDB](https://shell.duckdb.org/). All datasets are publicly accessible and formatted as Parquet files. 
 
 ---
 
