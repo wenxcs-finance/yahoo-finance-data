@@ -166,6 +166,19 @@ This section of documentation provides information on querying data sets using [
      | symbol        | VARCHAR       | Stock ticker symbol              |  
      | report_date   | VARCHAR       | Reporting date                   |  
      | split_factor  | VARCHAR       | The factor by which shares are split |  
+
+11. **exchange_rate**
+    - **Source:** (`https://finance.yahoo.com/quote/${symbol}/chart`)  
+    - **Description:** Contains stock price data for a specific date, including opening, closing, highest, and lowest prices.
+    - **Columns:**  
+     | Column Name   | Column Type   | Description                      |  
+     |---------------|---------------|----------------------------------|  
+     | symbol        | VARCHAR       | Stock ticker symbol              |  
+     | report_date   | VARCHAR       | Reporting date                   |  
+     | open          | DECIMAL(38,2) | Opening price                    |  
+     | close         | DECIMAL(38,2) | Closing price                    |  
+     | high          | DECIMAL(38,2) | Highest price during the day     |  
+     | low           | DECIMAL(38,2) | Lowest price during the day      |  
  
 
 
@@ -241,6 +254,13 @@ Use the following SQL queries in [DuckDB](https://shell.duckdb.org/) to retrieve
     SELECT * FROM 
         'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_split_events/stock_split_events.parquet' 
     WHERE symbol='TSLA'
+    ```
+
+11. **exchange_rate**
+    ```sql
+    SELECT * FROM 
+        'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/exchange_rate/exchange_rate.parquet' 
+    WHERE symbol='EUR=X'
     ```
 
 
