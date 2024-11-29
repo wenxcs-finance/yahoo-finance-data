@@ -169,7 +169,7 @@ This section of documentation provides information on querying data sets using [
 
 11. **exchange_rate**
     - **Source:** (`https://finance.yahoo.com/quote/${symbol}/chart`)  
-    - **Description:** Contains stock price data for a specific date, including opening, closing, highest, and lowest prices.
+    - **Description:** Contains currency exchange data for a report date, including opening, closing, highest, and lowest prices.
     - **Columns:**  
      | Column Name   | Column Type   | Description                      |  
      |---------------|---------------|----------------------------------|  
@@ -180,6 +180,24 @@ This section of documentation provides information on querying data sets using [
      | high          | DECIMAL(38,2) | Highest price during the day     |  
      | low           | DECIMAL(38,2) | Lowest price during the day      |  
  
+12. **daily_treasury_yield**
+    - **Source:** (`https://home.treasury.gov/`)  
+    - **Description:** Contains data related to daily treasury yield values for different time periods (monthly and yearly).
+    - **Columns:**  
+     | Column Name   | Column Type   | Description                        |  
+     |---------------|---------------|------------------------------------|  
+     | report_date   | VARCHAR       | Reporting date                     |  
+     | bc1_month     | DECIMAL(38,2) | Treasury yield for 1 month         |  
+     | bc2_month     | DECIMAL(38,2) | Treasury yield for 2 months        |  
+     | bc3_month     | DECIMAL(38,2) | Treasury yield for 3 months        |  
+     | bc6_month     | DECIMAL(38,2) | Treasury yield for 6 months        |  
+     | bc1_year      | DECIMAL(38,2) | Treasury yield for 1 year          |  
+     | bc2_year      | DECIMAL(38,2) | Treasury yield for 2 years         |  
+     | bc3_year      | DECIMAL(38,2) | Treasury yield for 3 years         |  
+     | bc5_year      | DECIMAL(38,2) | Treasury yield for 5 years         |  
+     | bc7_year      | DECIMAL(38,2) | Treasury yield for 7 years         |  
+     | bc10_year     | DECIMAL(38,2) | Treasury yield for 10 years        |  
+     | bc30_year     | DECIMAL(38,2) | Treasury yield for 30 years        |  
 
 
 #### Querying Datasets
@@ -261,6 +279,12 @@ Use the following SQL queries in [DuckDB](https://shell.duckdb.org/) to retrieve
     SELECT * FROM 
         'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/exchange_rate/exchange_rate.parquet' 
     WHERE symbol='EUR=X'
+    ```
+
+12. **exchange_rate**
+    ```sql
+    SELECT * FROM 
+        'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/daily_treasury_yield/daily_treasury_yield.parquet' 
     ```
 
 
