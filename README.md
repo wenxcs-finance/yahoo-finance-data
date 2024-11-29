@@ -158,15 +158,16 @@ This section of documentation provides information on querying data sets using [
      | amount        | DECIMAL(38,2)   | Financial amount (e.g., dividend, interest) |  
 
 10. **stock_split_events**
-   - **Source:** (`https://finance.yahoo.com/quote/${symbol}/chart`)  
-   - **Description:** Contains data about stock splits, including the stock ticker, reporting date, and the split factor.
-   - **Columns:**  
+    - **Source:** (`https://finance.yahoo.com/quote/${symbol}/chart`)  
+    - **Description:** Contains data about stock splits, including the stock ticker, reporting date, and the split factor.
+    - **Columns:**  
      | Column Name   | Column Type   | Description                      |  
      |---------------|---------------|----------------------------------|  
      | symbol        | VARCHAR       | Stock ticker symbol              |  
      | report_date   | VARCHAR       | Reporting date                   |  
      | split_factor  | VARCHAR       | The factor by which shares are split |  
  
+
 
 #### Querying Datasets
 
@@ -234,6 +235,13 @@ Use the following SQL queries in [DuckDB](https://shell.duckdb.org/) to retrieve
        'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_dividend_events/stock_dividend_events.parquet' 
    WHERE symbol='TSLA'
    ```
+
+10. **stock_split_events**
+    ```sql
+    SELECT * FROM 
+        'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_split_events/stock_split_events.parquet' 
+    WHERE symbol='TSLA'
+    ```
 
 
 ### P.S.
