@@ -1,3 +1,15 @@
+# The Finance data from Yahoo!
+
+<table border=1 cellpadding=10><tr><td>
+
+#### \*\*\* Key Points to Note \*\*\*
+
 ---
-license: cc0-1.0
----
+
+**"All market data is sourced from Yahoo!Ⓡ Finance, Nasdaq!Ⓡ and the U.S. Department of the Treasury via publicly available APIs., and is intended for research and educational purposes."**
+
+I will the update data regularly. You can follow this project and use the data for free.
+
+Each time the data is updated, I will release a new version under a tag.
+The version format is `dt=yyyy-mm-dd`, where `yyyy-mm-dd` indicates the date of the latest data.
+</td></tr></table>
