@@ -47,7 +47,7 @@ Below is the table structure described in DuckDB:
 You can access the data using [DuckDB](https://shell.duckdb.org/):
 
 ```SQL
-select * from 'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_profile/stock_profile.parquet';
+select * from 'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_profile/stock_profile.parquet' where symbol='TSLA';
 ```
 
 ### P.S.
