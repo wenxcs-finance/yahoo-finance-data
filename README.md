@@ -1,3 +1,10 @@
+---
+license: cc0-1.0
+language:
+- en
+size_categories:
+- 10M<n<100M
+---
 # The Finance data from Yahoo!
 
 <table border=1 cellpadding=10><tr><td>
