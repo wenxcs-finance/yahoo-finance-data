@@ -24,7 +24,7 @@ Each time the data is updated, I will release a new version under a tag. The ver
 </td></tr></table>
 
 ### Data Usage Instructions
-#### 1. stock_officers
+#### 1. stock_profile
 The data is sourced from Yahoo Finance 
 (`https://finance.yahoo.com/quote/{$symbol}/profile/`).
 
