@@ -18,7 +18,7 @@ tags:
 
 **All financial data is sourced from Yahoo!Ⓡ Finance, Nasdaq!Ⓡ, and the U.S. Department of the Treasury via publicly available APIs, and is intended for research and educational purposes.**
 
-I will update the data regularly. Feel free to follow this project and use the data for free.
+I will update the data regularly, and you are welcome to follow this project and use the data.
 
 Each time the data is updated, I will release a new version under GIT TAGS. The version format is `dt=yyyy-mm-dd`, where `yyyy-mm-dd` indicates the date of the latest data.
 
