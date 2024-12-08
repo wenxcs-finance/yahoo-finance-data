@@ -281,7 +281,7 @@ Use the following SQL queries in [DuckDB](https://shell.duckdb.org/) to retrieve
     WHERE symbol='EUR=X'
     ```
 
-12. **exchange_rate**
+12. **daily_treasury_yield**
     ```sql
     SELECT * FROM 
         'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/daily_treasury_yield/daily_treasury_yield.parquet' 
