@@ -20,7 +20,7 @@ tags:
 
 I will update the data regularly, and you are welcome to follow this project and use the data.
 
-Each time the data is updated, I will release a new version under [GIT TAGS](https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/tree/dt%3D2024-12-06). The version format is `dt=yyyy-mm-dd`, where `yyyy-mm-dd` indicates the date of the latest data.
+Each time the data is updated, I will release a new version under [GIT TAGS](https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/tree/dt%3D2024-12-13). The version format is `dt=yyyy-mm-dd`, where `yyyy-mm-dd` indicates the date of the latest data.
 
 </td></tr></table>
 
