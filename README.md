@@ -107,7 +107,24 @@ This section of the documentation provides information on querying data sets usi
      | name                  | VARCHAR     | Company Simple Name              |
      | fiscal_quarter_ending | VARCHAR     | Fiscal quarter end date          |
 
-6. **stock_historical_eps**
+6. **stock_revenue_estimates**
+    - **Source:** (`https://finance.yahoo.com/quote/${symbol}/analysis/#Revenue Estimate`)
+    - **Description:** Contains revenue estimates for publicly traded companies, including analyst consensus estimates, high/low estimates, growth projections, and historical comparisons. The data is sourced from Yahoo Finance and provides insights into market expectations for company revenue performance.
+    - **Columns:**
+      | Column Name                      | Data Type       | Description |
+      |----------------------------------|----------------|-------------|
+      | `symbol`                         | VARCHAR        | Stock ticker symbol of the company |
+      | `report_date`                    | VARCHAR        | Date when the revenue estimate was reported (format may vary) |
+      | `estimate_revenue_growth`        | DECIMAL(38,2)  | Percentage growth expected in revenue compared to previous period |
+      | `number_of_analysts`             | INTEGER        | Count of analysts contributing to the estimates |
+      | `estimate_avg_revenue`           | DECIMAL(38,2)  | Mean revenue estimate from all analysts (in original currency) |
+      | `estimate_high_revenue`          | DECIMAL(38,2)  | Highest revenue estimate among analysts |
+      | `estimate_low_revenue`           | DECIMAL(38,2)  | Lowest revenue estimate among analysts |
+      | `year_ago_estimate_avg_revenue`  | DECIMAL(38,2)  | Average revenue estimate from the same period in the previous year (for comparison) |
+      | `period_type`                    | VARCHAR        | Time period the estimate covers (e.g., "quarterly", "annual") |
+      | `currency`                       | VARCHAR        | Currency in which the revenue amounts are denominated (e.g., "USD") |
+
+7. **stock_historical_eps**
    - **Source:** (`https://finance.yahoo.com/quote/${symbol}/analysis/#Earnings History`)  
    - **Description:** Contains details of companies' earnings performance, including their ticker symbols, actual and estimated EPS, surprise percentages, and corresponding fiscal quarters.
    - **Columns:**  
@@ -120,7 +137,7 @@ This section of the documentation provides information on querying data sets usi
      | quarter_name      | VARCHAR     | Fiscal quarter name (e.g., 3Q2023)   |  
      | quarter_date      | VARCHAR     | Fiscal quarter end date              |  
 
-7. **stock_statement**
+8. **stock_statement**
    - **Source:** (`https://finance.yahoo.com/quote/${symbol}/financials/`)  
    - **Description:** Contains financial statement details of companies, including ticker symbols, reporting dates, specific financial items, their values, and related statement types and periods.
    - **Columns:**  
@@ -133,7 +150,7 @@ This section of the documentation provides information on querying data sets usi
      | finance_type  | VARCHAR         | Type of financial statement (e.g., balance_sheet, income_statement, cash_flow) |  
      | period_type   | VARCHAR         | Reporting period type (e. g., annual, quarterly) |  
 
-8. **stock_prices**
+9. **stock_prices**
    - **Source:** (`https://finance.yahoo.com/quote/${symbol}/chart`)  
    - **Description:** Contains historical stock market data, including ticker symbols, reporting dates, and key trading metrics such as open, close, high, low prices, and trading volume.
    - **Columns:**  
@@ -147,7 +164,7 @@ This section of the documentation provides information on querying data sets usi
      | low           | DECIMAL(38,2)   | Lowest price                            |
      | volume        | BIGINT          | Number of shares traded                 |  
 
-9. **stock_dividend_events**
+10. **stock_dividend_events**
    - **Source:** (`https://finance.yahoo.com/quote/${symbol}/chart`)  
    - **Description:** Contains dividend data, including stock tickers, reporting dates, and dividend values.
    - **Columns:**  
@@ -157,7 +174,7 @@ This section of the documentation provides information on querying data sets usi
      | report_date   | VARCHAR         | Reporting date                          |  
      | amount        | DECIMAL(38,2)   | Financial amount (e.g., dividend, interest) |  
 
-10. **stock_split_events**
+11. **stock_split_events**
     - **Source:** (`https://finance.yahoo.com/quote/${symbol}/chart`)  
     - **Description:** Contains data about stock splits, including the stock ticker, reporting date, and the split factor.
     - **Columns:**  
@@ -167,7 +184,7 @@ This section of the documentation provides information on querying data sets usi
      | report_date   | VARCHAR       | Reporting date                   |  
      | split_factor  | VARCHAR       | The factor by which shares are split |  
 
-11. **exchange_rate**
+12. **exchange_rate**
     - **Source:** (`https://finance.yahoo.com/quote/${symbol}/chart`)  
     - **Description:** Contains currency exchange data for a report date, including opening, closing, highest, and lowest prices.
     - **Columns:**  
@@ -180,7 +197,7 @@ This section of the documentation provides information on querying data sets usi
      | high          | DECIMAL(38,2) | Highest price during the day     |  
      | low           | DECIMAL(38,2) | Lowest price during the day      |  
  
-12. **daily_treasury_yield**
+13. **daily_treasury_yield**
     - **Source:** (`https://home.treasury.gov/`)  
     - **Description:** Contains data related to daily treasury yield values for different time periods (monthly and yearly).
     - **Columns:**  
