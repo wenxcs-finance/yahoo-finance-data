@@ -124,7 +124,28 @@ This section of the documentation provides information on querying data sets usi
       | `period_type`                    | VARCHAR        | Time period the estimate covers (e.g., "quarterly", "annual") |
       | `currency`                       | VARCHAR        | Currency in which the revenue amounts are denominated (e.g., "USD") |
 
-7. **stock_historical_eps**
+7. **stock_earning_estimates**
+    - **Source:** (`https://finance.yahoo.com/quote/${symbol}/analysis/#Earnings Estimate`)
+    - **Description:** Contains analyst estimates for Earnings Per Share (EPS) of publicly traded companies, including consensus estimates, high/low ranges, growth projections, and historical estimate comparisons. The data tracks how EPS expectations evolve over time (7/30/60/90 days ago comparisons).
+    - **Columns:**
+      | Column Name                          | Data Type       | Description |
+      |--------------------------------------|----------------|-------------|
+      | `symbol`                             | VARCHAR        | Stock ticker symbol (e.g. "AAPL") |
+      | `report_date`                        | VARCHAR        | Date when the EPS estimate was published |
+      | `estimate_eps_growth`                | DECIMAL(38,2)  | Expected EPS growth percentage (e.g. 0.15 = 15%) |
+      | `number_of_analysts`                 | INTEGER        | Number of analysts contributing to estimates |
+      | `estimate_avg_eps`                   | DECIMAL(38,2)  | Current consensus EPS estimate |
+      | `estimate_high_eps`                  | DECIMAL(38,2)  | Most optimistic analyst EPS estimate |
+      | `estimate_low_eps`                   | DECIMAL(38,2)  | Most conservative analyst EPS estimate |
+      | `seven_days_ago_estimate_avg_eps`    | DECIMAL(38,2)  | Consensus estimate from 7 days ago |
+      | `thirty_days_ago_estimate_avg_eps`   | DECIMAL(38,2)  | Consensus estimate from 30 days ago |
+      | `sixty_days_ago_estimate_avg_eps`    | DECIMAL(38,2)  | Consensus estimate from 60 days ago |
+      | `ninety_days_ago_estimate_avg_eps`   | DECIMAL(38,2)  | Consensus estimate from 90 days ago |
+      | `year_ago_estimate_avg_eps`          | DECIMAL(38,2)  | Consensus estimate from same period last year |
+      | `period_type`                        | VARCHAR        | "quarterly" or "annual" EPS estimate |
+      | `currency`                           | VARCHAR        | Currency of EPS values (e.g. "USD") |
+
+8. **stock_historical_eps**
    - **Source:** (`https://finance.yahoo.com/quote/${symbol}/analysis/#Earnings History`)  
    - **Description:** Contains details of companies' earnings performance, including their ticker symbols, actual and estimated EPS, surprise percentages, and corresponding fiscal quarters.
    - **Columns:**  
@@ -137,7 +158,7 @@ This section of the documentation provides information on querying data sets usi
      | quarter_name      | VARCHAR     | Fiscal quarter name (e.g., 3Q2023)   |  
      | quarter_date      | VARCHAR     | Fiscal quarter end date              |  
 
-8. **stock_statement**
+9. **stock_statement**
    - **Source:** (`https://finance.yahoo.com/quote/${symbol}/financials/`)  
    - **Description:** Contains financial statement details of companies, including ticker symbols, reporting dates, specific financial items, their values, and related statement types and periods.
    - **Columns:**  
@@ -150,7 +171,7 @@ This section of the documentation provides information on querying data sets usi
      | finance_type  | VARCHAR         | Type of financial statement (e.g., balance_sheet, income_statement, cash_flow) |  
      | period_type   | VARCHAR         | Reporting period type (e. g., annual, quarterly) |  
 
-9. **stock_prices**
+10. **stock_prices**
    - **Source:** (`https://finance.yahoo.com/quote/${symbol}/chart`)  
    - **Description:** Contains historical stock market data, including ticker symbols, reporting dates, and key trading metrics such as open, close, high, low prices, and trading volume.
    - **Columns:**  
@@ -164,7 +185,7 @@ This section of the documentation provides information on querying data sets usi
      | low           | DECIMAL(38,2)   | Lowest price                            |
      | volume        | BIGINT          | Number of shares traded                 |  
 
-10. **stock_dividend_events**
+11. **stock_dividend_events**
    - **Source:** (`https://finance.yahoo.com/quote/${symbol}/chart`)  
    - **Description:** Contains dividend data, including stock tickers, reporting dates, and dividend values.
    - **Columns:**  
@@ -174,7 +195,7 @@ This section of the documentation provides information on querying data sets usi
      | report_date   | VARCHAR         | Reporting date                          |  
      | amount        | DECIMAL(38,2)   | Financial amount (e.g., dividend, interest) |  
 
-11. **stock_split_events**
+12. **stock_split_events**
     - **Source:** (`https://finance.yahoo.com/quote/${symbol}/chart`)  
     - **Description:** Contains data about stock splits, including the stock ticker, reporting date, and the split factor.
     - **Columns:**  
@@ -184,7 +205,7 @@ This section of the documentation provides information on querying data sets usi
      | report_date   | VARCHAR       | Reporting date                   |  
      | split_factor  | VARCHAR       | The factor by which shares are split |  
 
-12. **exchange_rate**
+13. **exchange_rate**
     - **Source:** (`https://finance.yahoo.com/quote/${symbol}/chart`)  
     - **Description:** Contains currency exchange data for a report date, including opening, closing, highest, and lowest prices.
     - **Columns:**  
@@ -197,7 +218,7 @@ This section of the documentation provides information on querying data sets usi
      | high          | DECIMAL(38,2) | Highest price during the day     |  
      | low           | DECIMAL(38,2) | Lowest price during the day      |  
  
-13. **daily_treasury_yield**
+14. **daily_treasury_yield**
     - **Source:** (`https://home.treasury.gov/`)  
     - **Description:** Contains data related to daily treasury yield values for different time periods (monthly and yearly).
     - **Columns:**  
@@ -256,49 +277,63 @@ Use the following SQL queries in [DuckDB](https://shell.duckdb.org/) to retrieve
    WHERE symbol='TSLA';
    ```
 
-6. **stock_historical_eps**
+6. **stock_revenue_estimates**
+   ```sql
+   SELECT * FROM 
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_revenue_estimates/stock_revenue_estimates.parquet' 
+   WHERE symbol='TSLA';
+   ```
+
+7. **stock_earning_estimates**
+   ```sql
+   SELECT * FROM 
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_earning_estimates/stock_earning_estimates.parquet' 
+   WHERE symbol='TSLA';
+   ```
+
+8. **stock_historical_eps**
    ```sql
    SELECT * FROM 
        'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_historical_eps/stock_historical_eps.parquet' 
    WHERE symbol='TSLA';
    ```
 
-7. **stock_statement**
+9. **stock_statement**
    ```sql
    SELECT * FROM 
        'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_statement/stock_statement.parquet' 
    WHERE symbol='TSLA' and finance_type='income_statement'
    ```
 
-8. **stock_prices**
+10. **stock_prices**
    ```sql
    SELECT * FROM 
        'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_prices/stock_prices.parquet' 
    WHERE symbol='TSLA'
    ```
 
-9. **stock_dividend_events**
+11. **stock_dividend_events**
    ```sql
    SELECT * FROM 
        'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_dividend_events/stock_dividend_events.parquet' 
    WHERE symbol='TSLA'
    ```
 
-10. **stock_split_events**
+12. **stock_split_events**
     ```sql
     SELECT * FROM 
         'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_split_events/stock_split_events.parquet' 
     WHERE symbol='TSLA'
     ```
 
-11. **exchange_rate**
+13. **exchange_rate**
     ```sql
     SELECT * FROM 
         'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/exchange_rate/exchange_rate.parquet' 
     WHERE symbol='EUR=X'
     ```
 
-12. **daily_treasury_yield**
+14. **daily_treasury_yield**
     ```sql
     SELECT * FROM 
         'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/daily_treasury_yield/daily_treasury_yield.parquet' 
