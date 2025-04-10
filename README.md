@@ -245,98 +245,98 @@ Use the following SQL queries in [DuckDB](https://shell.duckdb.org/) to retrieve
 1. **stock_profile**
    ```sql
    SELECT * FROM 
-       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_profile/stock_profile.parquet' 
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_profile.parquet' 
    WHERE symbol='TSLA';
    ```
 
 2. **stock_officers**
    ```sql
    SELECT * FROM 
-       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_officers/stock_officers.parquet' 
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_officers.parquet' 
    WHERE symbol='TSLA';
    ```
 
 3. **stock_summary**
    ```sql
    SELECT * FROM 
-       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_summary/stock_summary.parquet' 
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_summary.parquet' 
    WHERE symbol='TSLA';
    ```
 
 4. **stock_tailing_eps**
    ```sql
    SELECT * FROM 
-       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_tailing_eps/stock_tailing_eps.parquet' 
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_tailing_eps.parquet' 
    WHERE symbol='TSLA';
    ```
 
 5. **stock_earning_calendar**
    ```sql
    SELECT * FROM 
-       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_earning_calendar/stock_earning_calendar.parquet' 
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_earning_calendar.parquet' 
    WHERE symbol='TSLA';
    ```
 
 6. **stock_revenue_estimates**
    ```sql
    SELECT * FROM 
-       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_revenue_estimates/stock_revenue_estimates.parquet' 
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_revenue_estimates.parquet' 
    WHERE symbol='TSLA';
    ```
 
 7. **stock_earning_estimates**
    ```sql
    SELECT * FROM 
-       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_earning_estimates/stock_earning_estimates.parquet' 
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_earning_estimates.parquet' 
    WHERE symbol='TSLA';
    ```
 
 8. **stock_historical_eps**
    ```sql
    SELECT * FROM 
-       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_historical_eps/stock_historical_eps.parquet' 
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_historical_eps.parquet' 
    WHERE symbol='TSLA';
    ```
 
 9. **stock_statement**
    ```sql
    SELECT * FROM 
-       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_statement/stock_statement.parquet' 
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_statement.parquet' 
    WHERE symbol='TSLA' and finance_type='income_statement'
    ```
 
 10. **stock_prices**
    ```sql
    SELECT * FROM 
-       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_prices/stock_prices.parquet' 
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_prices.parquet' 
    WHERE symbol='TSLA'
    ```
 
 11. **stock_dividend_events**
    ```sql
    SELECT * FROM 
-       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_dividend_events/stock_dividend_events.parquet' 
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_dividend_events.parquet' 
    WHERE symbol='TSLA'
    ```
 
 12. **stock_split_events**
     ```sql
     SELECT * FROM 
-        'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/stock_split_events/stock_split_events.parquet' 
+        'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_split_events.parquet' 
     WHERE symbol='TSLA'
     ```
 
 13. **exchange_rate**
     ```sql
     SELECT * FROM 
-        'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/exchange_rate/exchange_rate.parquet' 
+        'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/exchange_rate.parquet' 
     WHERE symbol='EUR=X'
     ```
 
 14. **daily_treasury_yield**
     ```sql
     SELECT * FROM 
-        'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/daily_treasury_yield/daily_treasury_yield.parquet' 
+        'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/daily_treasury_yield.parquet' 
     ```
 
 
