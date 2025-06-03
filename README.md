@@ -239,6 +239,21 @@ All datasets are publicly accessible and stored in Parquet format.
      | bc10_year     | DECIMAL(38,2) | Treasury yield for 10 years        |  
      | bc30_year     | DECIMAL(38,2) | Treasury yield for 30 years        |  
 
+15. **stock_earning_call_transcripts**
+    - **Source:** Public available APIs
+    - **Description:** Contains verbatim transcripts of quarterly earnings calls for publicly traded companies, including speaker information and content segmentation.
+    - **Columns:**
+      | Column Name     | Data Type                                                      | Description                                                                 |
+      |-----------------|---------------------------------------------------------------|-----------------------------------------------------------------------------|
+      | symbol          | VARCHAR                                                       | The stock ticker symbol of the company                                     |
+      | fiscal_year     | INTEGER                                                       | The fiscal year of the earnings call                                       |
+      | fiscal_quarter  | INTEGER                                                       | The fiscal quarter (1-4) of the earnings call                              |
+      | report_date     | VARCHAR                                                       | The date when the earnings call was reported (format may vary)             |
+      | transcripts     | STRUCT<paragraph_number: INTEGER, speaker: VARCHAR, content: VARCHAR>[] | Array of structured transcript segments:                                   |
+      |                 |                                                               | - `paragraph_number`: Sequential numbering of transcript paragraphs       |
+      |                 |                                                               | - `speaker`: Name and/or title of the speaker                              |
+      |                 |                                                               | - `content`: The actual spoken content/text                                |
+      | transcripts_id  | INTEGER                                                       | Unique identifier for the transcript record                               |
 
 #### Querying Datasets
 
@@ -341,6 +356,18 @@ Use the following SQL queries in [DuckDB](https://shell.duckdb.org/) to retrieve
         'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/daily_treasury_yield.parquet' 
     ```
 
+15. **stock_earning_call_transcripts**
+    ```sql
+    SELECT symbol,
+        fiscal_year,
+        fiscal_quarter,
+        report_date,
+        unnest(transcripts).paragraph_number,
+        unnest(transcripts).speaker,
+        unnest(transcripts).content 
+    FROM 'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_earning_call_transcripts.parquet' 
+    WHERE symbol='TSLA' AND fiscal_year=2024 AND fiscal_quarter=4;
+    ```
 
 ### P.S.
 
