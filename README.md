@@ -6,10 +6,10 @@ language:
 size_categories:
 - 100M<n<1B
 tags:
-- finance
 - earnings-call-transcripts
 - market-data
 - stock-data
+- finance-data
 ---
 # The Financial data from Yahoo!
 
