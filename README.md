@@ -4,9 +4,12 @@ viewer: false
 language:
 - en
 size_categories:
-- 10M<n<100M
+- 100M<n<1B
 tags:
 - finance
+- earnings-call-transcripts
+- market-data
+- stock-data
 ---
 # The Financial data from Yahoo!
 
