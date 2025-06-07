@@ -10,6 +10,7 @@ tags:
 - market-data
 - stock-data
 - finance-data
+- finance
 ---
 # The Financial data from Yahoo!
 
