@@ -253,11 +253,23 @@ All datasets are publicly accessible and stored in Parquet format.
       | fiscal_year     | INTEGER                                                       | The fiscal year of the earnings call                                       |
       | fiscal_quarter  | INTEGER                                                       | The fiscal quarter (1-4) of the earnings call                              |
       | report_date     | VARCHAR                                                       | The date when the earnings call was reported (format may vary)             |
-      | transcripts     | STRUCT<paragraph_number: INTEGER, speaker: VARCHAR, content: VARCHAR>[] | Array of structured transcript segments:                                   |
-      |                 |                                                               | - `paragraph_number`: Sequential numbering of transcript paragraphs       |
-      |                 |                                                               | - `speaker`: Name and/or title of the speaker                              |
-      |                 |                                                               | - `content`: The actual spoken content/text                                |
+      | transcripts     | STRUCT<paragraph_number: INTEGER, speaker: VARCHAR, content: VARCHAR>[] | Array of structured transcript segments: `paragraph_number`: Sequential numbering of transcript paragraphs, `speaker`: Name and/or title of the speaker,`content`: The actual spoken content/text   |
       | transcripts_id  | INTEGER                                                       | Unique identifier for the transcript record                               |
+
+16. **stock_news**
+    - **Source:** (`https://news.yahoo.com/`)
+    - **Description:** Stores information about financial research reports or news articles, including metadata and content details
+    - **Columns:**
+      | Column Name     | Data Type                                                      | Description                                                                 |
+      |-----------------|---------------------------------------------------------------|-----------------------------------------------------------------------------|
+      | uuid          | VARCHAR                                                     | Unique identifier for the report/article (nullable)                         |
+      | related_symbols | VARCHAR[]                                                  | Array of stock symbols or financial instruments related to the content      |
+      | title         | VARCHAR                                                     | Title of the report/article (nullable)                                      |
+      | publisher     | VARCHAR                                                     | Organization or entity that published the report (nullable)                 |
+      | report_date   | VARCHAR                                                     | Date when the report was published (stored as string, nullable)            |
+      | type          | VARCHAR                                                     | Classification or category of the report/article (nullable)                 |
+      | link          | VARCHAR                                                     | URL or reference link to the original content (nullable)                    |
+      | news          | STRUCT<paragraph_number: INTEGER, highlight: VARCHAR, paragraph: VARCHAR>[] | Array of structured paragraphs containing content with numbering, highlights, and text (nullable) |
 
 #### Querying Datasets
 
@@ -371,6 +383,22 @@ Use the following SQL queries in [DuckDB](https://shell.duckdb.org/) to retrieve
         unnest(transcripts).content 
     FROM 'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_earning_call_transcripts.parquet' 
     WHERE symbol='TSLA' AND fiscal_year=2024 AND fiscal_quarter=4;
+    ```
+    
+16. **stock_news**
+    ```sql
+    SELECT related_symbols, 
+        uuid, 
+        title, 
+        publisher, 
+        report_date, 
+        type, 
+        link, 
+        unnest(news).paragraph_number, 
+        unnest(news).highlight, 
+        unnest(news).paragraph 
+    FROM 'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_news.parquet' 
+    WHERE uuid='00094540-141e-3893-a5ca-beb26abc150f';
     ```
 
 ### P.S.
