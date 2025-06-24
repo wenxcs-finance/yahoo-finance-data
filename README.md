@@ -11,6 +11,8 @@ tags:
 - stock-data
 - finance-data
 - finance
+- stock-news
+- yahoo-news
 ---
 # The Financial data from Yahoo!
 
