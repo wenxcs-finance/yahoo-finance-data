@@ -273,6 +273,19 @@ All datasets are publicly accessible and stored in Parquet format.
       | link          | VARCHAR                                                     | URL or reference link to the original content (nullable)                    |
       | news          | STRUCT<paragraph_number: INTEGER, highlight: VARCHAR, paragraph: VARCHAR>[] | Array of structured paragraphs containing content with numbering, highlights, and text (nullable) |
 
+17. **stock_revenue_breakdown_**
+    - **Source:** (`https://stockanalysis.com/stocks/tsla/metrics/revenue-by-segment/` and `https://stockanalysis.com/stocks/tsla/metrics/revenue-by-geography/`)
+    - **Description:** Stores information about revenue by segment and revenue by geography
+    - **Columns:**
+      | Column Name     | Data Type      | Description                                                              |
+      |----------------|---------------|--------------------------------------------------------------------------|
+      | symbol         | VARCHAR       | The stock symbol or company identifier                                  |
+      | breakdown_type | VARCHAR       | Type of financial breakdown (e.g., segment, geography)     |
+      | report_date    | VARCHAR       | Date when the financial report was issued (format may vary)             |
+      | item_name      | VARCHAR       | Name of the specific financial line item being reported                |
+      | item_value     | DECIMAL(38,2) | Numerical value of the financial item, with 2 decimal places precision  |
+
+
 #### Querying Datasets
 
 Use the following SQL queries in [DuckDB](https://shell.duckdb.org/) to retrieve data for a specific stock (e.g., `TSLA`):
@@ -401,6 +414,13 @@ Use the following SQL queries in [DuckDB](https://shell.duckdb.org/) to retrieve
         unnest(news).paragraph 
     FROM 'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_news.parquet' 
     WHERE uuid='00094540-141e-3893-a5ca-beb26abc150f';
+    ```
+
+17. **stock_revenue_breakdown**
+    ```sql
+    SELECT *
+    FROM 'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_revenue_breakdown.parquet' 
+    WHERE symbol='TSLA';
     ```
 
 ### P.S.
