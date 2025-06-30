@@ -422,9 +422,3 @@ Use the following SQL queries in [DuckDB](https://shell.duckdb.org/) to retrieve
     FROM 'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_revenue_breakdown.parquet' 
     WHERE symbol='TSLA';
     ```
-
-### P.S.
-
-Please drop me a note with any feedback you have.
-
-**Bowen Zheng**
