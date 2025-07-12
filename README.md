@@ -274,13 +274,13 @@ All datasets are publicly accessible and stored in Parquet format.
       | news          | STRUCT<paragraph_number: INTEGER, highlight: VARCHAR, paragraph: VARCHAR>[] | Array of structured paragraphs containing content with numbering, highlights, and text (nullable) |
 
 17. **stock_revenue_breakdown**
-    - **Source:** (`https://stockanalysis.com/stocks/${symbol}/metrics/revenue-by-segment/` and `https://stockanalysis.com/stocks/${symbol}/metrics/revenue-by-geography/`)
+    - **Source:** (`https://stockanalysis.com/stocks/${symbol}/metrics/revenue-by-segment/`, `https://stockanalysis.com/stocks/${symbol}/metrics/revenue-by-product-group/` and `https://stockanalysis.com/stocks/${symbol}/metrics/revenue-by-geography/`)
     - **Description:** Stores information about revenue by segment and revenue by geography
     - **Columns:**
       | Column Name     | Data Type      | Description                                                              |
       |----------------|---------------|--------------------------------------------------------------------------|
       | symbol         | VARCHAR       | The stock symbol or company identifier                                  |
-      | breakdown_type | VARCHAR       | Type of financial breakdown (e.g., segment, geography)     |
+      | breakdown_type | VARCHAR       | Type of financial breakdown (e.g., segment, geography, product)     |
       | report_date    | VARCHAR       | Date when the financial report was issued (format may vary)             |
       | item_name      | VARCHAR       | Name of the specific financial line item being reported                |
       | item_value     | DECIMAL(38,2) | Numerical value of the financial item, with 2 decimal places precision  |
