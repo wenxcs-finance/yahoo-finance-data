@@ -41,7 +41,7 @@ All datasets are publicly accessible and stored in Parquet format.
 #### Datasets Overview
 
 1. **stock_profile**  
-   - **Source:** (`https://finance.yahoo.com/quote/{$symbol}/profile/`)  
+   - **Source:** `https://finance.yahoo.com/quote/{$symbol}/profile/`  
    - **Description:** Contains company details such as address, industry, and employee count.  
    - **Columns:**
      | Column Name           | Column Type | Description                |
@@ -59,7 +59,7 @@ All datasets are publicly accessible and stored in Parquet format.
      | report_date           | VARCHAR     | Data reporting date        |
 
 2. **stock_officers**  
-   - **Source:** (`https://finance.yahoo.com/quote/{$symbol}/profile/`)  
+   - **Source:** `https://finance.yahoo.com/quote/{$symbol}/profile/`  
    - **Description:** Lists company executives, including their pay and title.  
    - **Columns:**
      | Column Name  | Column Type | Description              |
@@ -74,7 +74,7 @@ All datasets are publicly accessible and stored in Parquet format.
      | unexercised  | INTEGER     | Unexercised stock options|
 
 3. **stock_summary**  
-   - **Source:** (`https://finance.yahoo.com/quote/${symbol}/key-statistics/`)  
+   - **Source:** `https://finance.yahoo.com/quote/${symbol}/key-statistics/`  
    - **Description:** Provides financial metrics such as market cap, P/E ratios, and EPS.  
    - **Columns:**
      | Column Name           | Column Type     | Description                     |
@@ -94,7 +94,7 @@ All datasets are publicly accessible and stored in Parquet format.
      | currency              | VARCHAR         | Currency (e.g., USD)            |
 
 4. **stock_tailing_eps**  
-   - **Source:** (`https://ycharts.com/companies/${symbol}/eps_ttm`)  
+   - **Source:** `https://ycharts.com/companies/${symbol}/eps_ttm`  
    - **Description:** Provides financial metrics such as Trailing earnings per share (TTM EPS).  
    - **Columns:**
      | Column Name  | Column Type     | Description              |
@@ -105,7 +105,7 @@ All datasets are publicly accessible and stored in Parquet format.
      | update_time  | VARCHAR         | Last update time         |
 
 5. **stock_earning_calendar**
-   - **Source:** (`https://www.nasdaq.com/market-activity/earnings`)  
+   - **Source:** `https://www.nasdaq.com/market-activity/earnings`  
    - **Description:** Contains information about companies' earnings reports, including their ticker symbols, reporting dates, names, and fiscal quarter end dates.
    - **Columns:**
      | Column Name           | Column Type | Description                      |
@@ -116,7 +116,7 @@ All datasets are publicly accessible and stored in Parquet format.
      | fiscal_quarter_ending | VARCHAR     | Fiscal quarter end date          |
 
 6. **stock_revenue_estimates**
-    - **Source:** (`https://finance.yahoo.com/quote/${symbol}/analysis/#Revenue Estimate`)
+    - **Source:** `https://finance.yahoo.com/quote/${symbol}/analysis/#Revenue Estimate`
     - **Description:** Contains revenue estimates for publicly traded companies, including analyst consensus estimates, high/low estimates, growth projections, and historical comparisons. The data is sourced from Yahoo Finance and provides insights into market expectations for company revenue performance.
     - **Columns:**
       | Column Name                      | Data Type       | Description |
@@ -133,7 +133,7 @@ All datasets are publicly accessible and stored in Parquet format.
       | `currency`                       | VARCHAR        | Currency in which the revenue amounts are denominated (e.g., "USD") |
 
 7. **stock_earning_estimates**
-    - **Source:** (`https://finance.yahoo.com/quote/${symbol}/analysis/#Earnings Estimate`)
+    - **Source:** `https://finance.yahoo.com/quote/${symbol}/analysis/#Earnings Estimate`
     - **Description:** Contains analyst estimates for Earnings Per Share (EPS) of publicly traded companies, including consensus estimates, high/low ranges, growth projections, and historical estimate comparisons. The data tracks how EPS expectations evolve over time (7/30/60/90 days ago comparisons).
     - **Columns:**
       | Column Name                          | Data Type       | Description |
@@ -154,7 +154,7 @@ All datasets are publicly accessible and stored in Parquet format.
       | `currency`                           | VARCHAR        | Currency of EPS values (e.g. "USD") |
 
 8. **stock_historical_eps**
-   - **Source:** (`https://finance.yahoo.com/quote/${symbol}/analysis/#Earnings History`)  
+   - **Source:** `https://finance.yahoo.com/quote/${symbol}/analysis/#Earnings History`  
    - **Description:** Contains details of companies' earnings performance, including their ticker symbols, actual and estimated EPS, surprise percentages, and corresponding fiscal quarters.
    - **Columns:**  
      | Column Name       | Column Type | Description                          |  
@@ -167,7 +167,7 @@ All datasets are publicly accessible and stored in Parquet format.
      | quarter_date      | VARCHAR     | Fiscal quarter end date              |  
 
 9. **stock_statement**
-   - **Source:** (`https://finance.yahoo.com/quote/${symbol}/financials/`)  
+   - **Source:** `https://finance.yahoo.com/quote/${symbol}/financials/`  
    - **Description:** Contains financial statement details of companies, including ticker symbols, reporting dates, specific financial items, their values, and related statement types and periods.
    - **Columns:**  
      | Column Name   | Column Type     | Description                                   |  
@@ -180,7 +180,7 @@ All datasets are publicly accessible and stored in Parquet format.
      | period_type   | VARCHAR         | Reporting period type (e. g., annual, quarterly) |  
 
 10. **stock_prices**
-   - **Source:** (`https://finance.yahoo.com/quote/${symbol}/chart`)  
+   - **Source:** `https://finance.yahoo.com/quote/${symbol}/chart`  
    - **Description:** Contains historical stock market data, including ticker symbols, reporting dates, and key trading metrics such as open, close, high, low prices, and trading volume.
    - **Columns:**  
      | Column Name   | Column Type     | Description                             |  
@@ -194,7 +194,7 @@ All datasets are publicly accessible and stored in Parquet format.
      | volume        | BIGINT          | Number of shares traded                 |  
 
 11. **stock_dividend_events**
-   - **Source:** (`https://finance.yahoo.com/quote/${symbol}/chart`)  
+   - **Source:** `https://finance.yahoo.com/quote/${symbol}/chart`  
    - **Description:** Contains dividend data, including stock tickers, reporting dates, and dividend values.
    - **Columns:**  
      | Column Name   | Column Type     | Description                             |  
@@ -204,7 +204,7 @@ All datasets are publicly accessible and stored in Parquet format.
      | amount        | DECIMAL(38,2)   | Financial amount (e.g., dividend, interest) |  
 
 12. **stock_split_events**
-    - **Source:** (`https://finance.yahoo.com/quote/${symbol}/chart`)  
+    - **Source:** `https://finance.yahoo.com/quote/${symbol}/chart`  
     - **Description:** Contains data about stock splits, including the stock ticker, reporting date, and the split factor.
     - **Columns:**  
      | Column Name   | Column Type   | Description                      |  
@@ -214,7 +214,7 @@ All datasets are publicly accessible and stored in Parquet format.
      | split_factor  | VARCHAR       | The factor by which shares are split |  
 
 13. **exchange_rate**
-    - **Source:** (`https://finance.yahoo.com/quote/${symbol}/chart`)  
+    - **Source:** `https://finance.yahoo.com/quote/${symbol}/chart`  
     - **Description:** Contains currency exchange data for a report date, including opening, closing, highest, and lowest prices.
     - **Columns:**  
      | Column Name   | Column Type   | Description                      |  
@@ -227,7 +227,7 @@ All datasets are publicly accessible and stored in Parquet format.
      | low           | DECIMAL(38,2) | Lowest price during the day      |  
  
 14. **daily_treasury_yield**
-    - **Source:** (`https://home.treasury.gov/`)  
+    - **Source:** `https://home.treasury.gov/`  
     - **Description:** Contains data related to daily treasury yield values for different time periods (monthly and yearly).
     - **Columns:**  
      | Column Name   | Column Type   | Description                        |  
@@ -259,7 +259,7 @@ All datasets are publicly accessible and stored in Parquet format.
       | transcripts_id  | INTEGER                                                       | Unique identifier for the transcript record                               |
 
 16. **stock_news**
-    - **Source:** (`https://news.yahoo.com/`)
+    - **Source:** `https://news.yahoo.com/`
     - **Description:** Stores information about financial research reports or news articles, including metadata and content details
     - **Columns:**
       | Column Name     | Data Type                                                      | Description                                                                 |
@@ -274,7 +274,7 @@ All datasets are publicly accessible and stored in Parquet format.
       | news          | STRUCT<paragraph_number: INTEGER, highlight: VARCHAR, paragraph: VARCHAR>[] | Array of structured paragraphs containing content with numbering, highlights, and text (nullable) |
 
 17. **stock_revenue_breakdown**
-    - **Source:** (`https://stockanalysis.com/stocks/${symbol}/metrics/revenue-by-segment/`, `https://stockanalysis.com/stocks/${symbol}/metrics/revenue-by-product-group/` and `https://stockanalysis.com/stocks/${symbol}/metrics/revenue-by-geography/`)
+    - **Source:** `https://stockanalysis.com/stocks/${symbol}/metrics/revenue-by-segment/`, `https://stockanalysis.com/stocks/${symbol}/metrics/revenue-by-product-group/` and `https://stockanalysis.com/stocks/${symbol}/metrics/revenue-by-geography/`
     - **Description:** Stores information about revenue by segment and revenue by geography
     - **Columns:**
       | Column Name     | Data Type      | Description                                                              |
