@@ -14,7 +14,7 @@ tags:
 - stock-news
 - yahoo-news
 dataset_info:
-  config_name: stock_earning_calendar
+- config_name: stock_earning_calendar
   features:
   - name: symbol
     dtype: string
@@ -35,6 +35,24 @@ dataset_info:
     num_examples: 10423
   download_size: 466771
   dataset_size: 4301865
+- config_name: stock_tailing_eps
+  features:
+  - name: symbol
+    dtype: string
+  - name: report_date
+    dtype: string
+  - name: tailing_eps
+    dtype: decimal128(38, 2)
+  - name: eps
+    dtype: decimal128(38, 2)
+  - name: update_time
+    dtype: string
+  splits:
+  - name: train
+    num_bytes: 14435904
+    num_examples: 212944
+  download_size: 1471190
+  dataset_size: 14435904
 configs:
 - config_name: stock_earning_calendar
   data_files:
@@ -42,6 +60,10 @@ configs:
     path: stock_earning_calendar/train-*
   - split: test
     path: stock_earning_calendar/test-*
+- config_name: stock_tailing_eps
+  data_files:
+  - split: train
+    path: stock_tailing_eps/train-*
 ---
 # The Financial data from Yahoo!
 
