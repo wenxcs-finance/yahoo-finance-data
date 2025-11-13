@@ -30,13 +30,18 @@ dataset_info:
   - name: train
     num_bytes: 3441492
     num_examples: 41692
-  download_size: 321585
-  dataset_size: 3441492
+  - name: test
+    num_bytes: 860373
+    num_examples: 10423
+  download_size: 466771
+  dataset_size: 4301865
 configs:
 - config_name: stock_earning_calendar
   data_files:
   - split: train
     path: stock_earning_calendar/train-*
+  - split: test
+    path: stock_earning_calendar/test-*
 ---
 # The Financial data from Yahoo!
 
