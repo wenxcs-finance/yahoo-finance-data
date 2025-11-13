@@ -13,6 +13,30 @@ tags:
 - finance
 - stock-news
 - yahoo-news
+dataset_info:
+  config_name: stock_earning_calendar
+  features:
+  - name: symbol
+    dtype: string
+  - name: report_date
+    dtype: string
+  - name: time
+    dtype: string
+  - name: name
+    dtype: string
+  - name: fiscal_quarter_ending
+    dtype: string
+  splits:
+  - name: train
+    num_bytes: 3441492
+    num_examples: 41692
+  download_size: 321585
+  dataset_size: 3441492
+configs:
+- config_name: stock_earning_calendar
+  data_files:
+  - split: train
+    path: stock_earning_calendar/train-*
 ---
 # The Financial data from Yahoo!
 
