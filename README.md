@@ -302,7 +302,7 @@ All datasets are publicly accessible and stored in Parquet format.
      | bc30_year     | DECIMAL(38,2) | Treasury yield for 30 years        |  
 
 15. **stock_earning_call_transcripts**
-    - **Source:** Public available APIs
+    - **Source:** `https://finance.yahoo.com/quote/{symbol}/earnings-calls/`
     - **Description:** Contains verbatim transcripts of quarterly earnings calls for publicly traded companies, including speaker information and content segmentation.
     - **Columns:**
       | Column Name     | Data Type                                                      | Description                                                                 |
