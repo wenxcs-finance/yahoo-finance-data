@@ -88,7 +88,7 @@ Each time the data is updated, I will record the update time in [spec.json](http
 
 ### Data Usage Instructions
 
-Use [DuckDB](https://shell.duckdb.org/) or [Python API](https://github.com/defeat-beta/defeatbeta-api/) or [Claude](https://github.com/defeat-beta/defeatbeta-api/tree/main/mcp#use-in-claude-desktop) or [Manus](https://github.com/defeat-beta/defeatbeta-api/tree/main/mcp#use-in-manus) to Access Data 
+Use [DuckDB](https://shell.duckdb.org/) or [Python API](https://github.com/defeat-beta/defeatbeta-api/) or [Claude AI](https://github.com/defeat-beta/defeatbeta-api/tree/main/mcp#use-in-claude-desktop) or [Manus AI](https://github.com/defeat-beta/defeatbeta-api/tree/main/mcp#use-in-manus) to Access Data 
 
 All datasets are publicly accessible and stored in Parquet format. 
 
