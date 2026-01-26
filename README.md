@@ -354,6 +354,49 @@ All datasets are publicly accessible and stored in Parquet format.
       | report_date  | VARCHAR         | Reporting date           |
       | shares_outstanding  | Long   | Shares Outstanding             |
 
+19. **stock_sec_filing**
+    - **Source:** `https://www.sec.gov/cgi-bin/browse-edgar`
+    - **Description:** Contains SEC (U.S. Securities and Exchange Commission) filing records for publicly traded companies. Supported form types include:
+      - **US Domestic Company Forms:**
+        - `10-K`, `10-K/A` - Annual report
+        - `10-Q`, `10-Q/A` - Quarterly report
+        - `8-K`, `8-K/A` - Current report (material events)
+        - `DEF 14A`, `DEFA14A` - Proxy statement (shareholder meetings, executive compensation)
+      - **Insider Trading Forms:**
+        - `3`, `3/A` - Initial beneficial ownership
+        - `4`, `4/A` - Changes in beneficial ownership
+        - `5`, `5/A` - Annual beneficial ownership
+        - `144`, `144/A` - Notice of proposed sale of securities
+      - **Institutional Holdings:**
+        - `13F-HR`, `13F-HR/A` - Institutional holdings report (quarterly)
+        - `SC 13G`, `SC 13G/A` - Passive investor holdings (>5%)
+        - `SC 13D`, `SC 13D/A` - Active investor holdings (>5%, may influence company)
+      - **Foreign Private Issuer Forms** (e.g., BABA, PDD, JD):
+        - `20-F`, `20-F/A` - Annual report
+        - `6-K`, `6-K/A` - Current report (quarterly + material events)
+      - **Canadian Company Forms** (e.g., SHOP, TD, RY):
+        - `40-F`, `40-F/A` - Annual report
+      - **ETF/Investment Company Forms** (e.g., SPY, QQQ, VOO):
+        - `N-CSR`, `N-CSR/A` - Annual/Semi-annual shareholder report
+        - `N-CSRS`, `N-CSRS/A` - Semi-annual shareholder report
+        - `N-30D`, `N-30D/A` - Shareholder report (legacy format)
+        - `NPORT-P` - Monthly portfolio holdings
+        - `N-CEN` - Annual report (fund operations)
+        - `N-Q`, `N-Q/A` - Quarterly portfolio (discontinued, historical data exists)
+    - **Columns:**
+      | Column Name            | Column Type | Description                                                    |
+      |------------------------|-------------|----------------------------------------------------------------|
+      | cik                    | VARCHAR     | Central Index Key - unique SEC identifier for the filer        |
+      | symbol                 | VARCHAR     | Stock ticker symbol                                            |
+      | company_name           | VARCHAR     | Official company name as registered with SEC                   |
+      | form_type              | VARCHAR     | SEC form type (e.g., 10-K, 10-Q, 8-K, 4, SC 13G)              |
+      | form_type_description  | VARCHAR     | Human-readable description of the form type                    |
+      | accession_number       | VARCHAR     | Unique identifier for the filing                               |
+      | filing_date            | VARCHAR     | Date when the filing was submitted to SEC                      |
+      | report_date            | VARCHAR     | Period end date covered by the filing (if applicable)          |
+      | acceptance_date_time   | VARCHAR     | Timestamp when SEC accepted the filing                         |
+      | filing_url             | VARCHAR     | Direct URL to the filing on SEC EDGAR                          |
+
 #### Querying Datasets
 
 Use the following SQL queries in [DuckDB](https://shell.duckdb.org/) to retrieve data for a specific stock (e.g., `TSLA`):
@@ -493,7 +536,14 @@ Use the following SQL queries in [DuckDB](https://shell.duckdb.org/) to retrieve
 
 18. **stock_shares_outstanding**
    ```sql
-   SELECT * FROM 
-       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_shares_outstanding.parquet' 
+   SELECT * FROM
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_shares_outstanding.parquet'
    WHERE symbol='TSLA';
+   ```
+
+19. **stock_sec_filing**
+   ```sql
+   SELECT * FROM
+       'https://huggingface.co/datasets/bwzheng2010/yahoo-finance-data/resolve/main/data/stock_sec_filing.parquet'
+   WHERE symbol='TSLA' AND form_type='10-K';
    ```
